@@ -1,0 +1,11 @@
+name = "EllFormal"
+defaultTargets = ["EllFormal"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "6111d4cc08ee82f5ff37ea57ea1340cbbdfad446"
+
+[[lean_lib]]
+name = "EllFormal"
+roots = ["EllFormal.Main"]

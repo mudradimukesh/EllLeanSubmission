@@ -1,0 +1,26 @@
+# Left to Solve, biology track. Pinned to the same Lean toolchain and Mathlib as the maths checker:
+# google-deepmind/formal-conjectures at 9097e2f90e66d2f6244209cb1c07f7120d17ec53 (the commit the maths
+# catalogue pins in data/catalog.json), i.e. Lean v4.33.1 and Mathlib v4.33.1 (0df444a3, see lake-manifest.json).
+name = "left_to_solve_biology"
+defaultTargets = ["Statements"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+# Statements/<problem id>.lean: one reviewed formal statement per problem, its body `sorry`.
+# Imported by proofs as `import Statements.«<problem id>»`.
+[[lean_lib]]
+name = "Statements"
+globs = ["Statements.+"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+# Proofs (proofs/<problem id>.lean) are not a library: tools/guard.py compiles each one on its own with
+# `lake env lean`, so a broken submission can never break the build of anything else.
