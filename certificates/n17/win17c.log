@@ -1,0 +1,2 @@
+window sigma in [0,3], n>=17, K=6: infeasible (5317 rows, 24.5s)
+window sigma in [0,3], n>=17, K=8: infeasible (7893 rows, 36.0s)

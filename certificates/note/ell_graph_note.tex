@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Phil}{\Phi_\ell}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Are all $\ell$-graphs suppressors of selection\\ for the Birth--death Moran process?\\[4pt]
+\large Verified results, exact identities, limiting laws, and the remaining gap}
+\author{Research note prepared with Claude (Anthropic)}
+\date{15 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We study the open question of whether every $\ell$-graph $\ell_{2n+2}$ suppresses selection under Birth--death (Bd) updating with uniform initialization, that is, whether $\Phil(r)<\Phi_0(r)$ for all $r>1$, where $\Phi_0(r)=(1-r^{-1})/(1-r^{-N})$ is the well-mixed fixation probability. We give (i) exact computer certificates of suppression for every order $N=6,8,\dots,34$; (ii) a proof, with its algebra checked in Lean~4, of suppression to first order in weak selection for every $n\ge2$, with an explicit slope; (iii) the exact strong-selection coefficient for every $n$; (iv) a large-$n$ limiting law $N^2(\Phi_0-\Phil)\to g(r)=12(r-1)/[r(4r-1)(4r-3)]$ at fixed $r$, together with its first correction, derived by a formal $1/n$ expansion with key identities checked in Lean; (v) exact identities that reduce suppression to the sign of a single occupation integral; and (vi) numerical evidence that suppression holds uniformly through the crossover window $r-1\asymp 1/N$. A complete proof for all $n$ and all $r>1$ is \emph{not} obtained. We describe precisely what is missing, and record the routes that fail and why.
+\end{abstract}
+
+\paragraph{Status summary.}
+\begin{center}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+Claim & Status \\
+\midrule
+Suppression for orders $N=6,\dots,28$ & Proved by exact certificate (submitted program, 262\,s, one core) \\
+Suppression for $N=30,32,34$ & Proved by the same certificate, run offline \\
+Weak selection, all $n\ge2$ & Proved; polynomial identities checked in Lean \\
+Strong-selection coefficient $c_2(n)>0$, all $n$ & Derived exactly; algebra and positivity checked in Lean \\
+Large-$n$ law $g(r)$ and correction $h(r)$ & Formal expansion, Lean-checked identities, numerically confirmed; not a rigorous asymptotic theorem \\
+Coefficient positivity of $R_n$ & Verified $N=6$--$28$; conjectured for all $n$ \\
+Two-channel signs and limits & Numerical; closed-form limits fitted \\
+All $n$, all $r>1$ & \textbf{Open} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Setting}
+
+\begin{definition}[The $\ell$-graph]
+For $n\ge2$ let $N=2n+2$. The vertex set is $A\cup B\cup\{a,b\}$ with $|A|=|B|=n$. The $2n$ vertices of $A\cup B$ form a complete graph $K_{2n}$. Hub $a$ is adjacent to every vertex of $A$ and to $b$; hub $b$ is adjacent to every vertex of $B$ and to $a$. Clique vertices have degree $2n$, hubs have degree $n+1$.
+\end{definition}
+
+In Bd updating an individual is chosen for reproduction with probability proportional to fitness (mutants $r$, residents $1$), and its offspring replaces a uniformly random neighbour. A single mutant is placed uniformly at random. $\Phil(r)$ is its fixation probability. The graph \emph{suppresses selection} if $\Phil(r)<\Phi_0(r)$ for all $r>1$.
+
+\paragraph{Lumped chain.}
+Because of the symmetries within $A$ and within $B$, the state is $(i,j,\alpha,\beta)$: $i$ mutants in $A$, $j$ in $B$, and hub indicators $\alpha,\beta\in\{0,1\}$. After multiplying all rates by $2n(n+1)$, every transition weight has the form $c_0+c_1 r$ with nonnegative integers $c_0,c_1$. Mutant reproductions carry the coefficient $r$ and resident reproductions are constant. The automorphism $A\leftrightarrow B$, $a\leftrightarrow b$ lumps the chain exactly onto its orbits. There are $2n^2+5n+1$ transient orbits; for example $19$ when $n=2$. The reduced chain was checked against the full $2^N$-state chain by exact rational solves for $N=6,8,10$.
+
+\section{Exact certificates for $N\le 34$}
+
+Write $\Phil=P/(NQ)$ by Cramer's rule, where $Q=\det M(r)$ and $P$ is a bordered determinant. Both are integer polynomials. Then
+\[
+\Phi_0-\Phil=\frac{N r^{N-1}Q-P\,S}{N\,Q\,S},\qquad S=1+r+\dots+r^{N-1}.
+\]
+The program computes $P$ and $Q$ exactly: it evaluates them modulo many primes $p<2^{28}$ at $r=0,\dots,T$ by block LU over the mutant-count levels, interpolates, and lifts with the CRT. The number of primes is fixed by an exact integer Hadamard bound. It then substitutes $r=1+t$ and checks that every coefficient of the numerator and the denominator is nonnegative, with the required strict terms. This P\'olya-type check proves $\Phi_0-\Phil>0$ for all $t>0$.
+
+\begin{theorem}[Computer-certified]
+$\ell_N$ suppresses selection under Bd updating for every $N\in\{6,8,\dots,34\}$.
+\end{theorem}
+
+The submitted program covers $N=6$--$28$ in a clean single-core run of 262\,s with peak memory 88\,MB, previous record $N=24$. $N=30$, $32$ and $34$ were certified offline by the same code; $N=32$ took 346.6\,s and $N=34$ took 553.7\,s. Independent checks were: the full chain against the reduced chain ($N\le10$); the modular pipeline against exact dense solves at rational $r$ ($N=6$--$14$ and $N=26$); and a separate pipeline using python-flint ($N\le24$).
+
+\section{Exact identities}
+
+\subsection{The hub-lag identity}
+Let $m=i+j+\alpha+\beta$ be the mutant count, and define the \emph{hub lag}
+\[
+D=(n\alpha-i)+(n\beta-j).
+\]
+Let $L$ be the generator in scaled time, with rates multiplied by $2n(n+1)$. A direct computation, checked in Lean as \texttt{moran\_drift}, gives
+\begin{equation}\label{eq:lag}
+L\,[r^{-m}]=-(n-1)(r-1)\,D\,r^{-m}.
+\end{equation}
+Apply Dynkin's formula up to absorption at time $\tau$. Since $\E[r^{-m_\tau}]=1-\Phil(1-r^{-N})$ and $m_0=1$,
+\begin{equation}\label{eq:Q}
+\Phil-\Phi_0=\frac{(n-1)(r-1)}{1-r^{-N}}\;\mathcal Q,\qquad
+\mathcal Q=\E_{\mathrm{unif}}\int_0^\tau D(X_t)\,r^{-m(X_t)}\,dt .
+\end{equation}
+\textbf{So suppression is equivalent to $\mathcal Q<0$}: under the occupation measure weighted by $r^{-m}$, the hubs must carry less mutant mass than $n$ times the clique mutant density on their side.
+
+\subsection{Temperature form}
+For any graph with Bd updating one has $\Phi_G-\Phi_0=\frac{r-1}{C}\,\E\int_0^\tau r^{-m}\sum_{u\in S_t}(1-T_u)\,dt$, where $S_t$ is the mutant set, $T_u=\sum_{v\sim u}1/d_v$ is the temperature, and $C>0$ is a normalizing constant. On $\ell_N$ the hubs are cold and the clique vertices are hot:
+\[
+1-T_{\mathrm{hub}}=\frac{n-1}{2(n+1)},\qquad 1-T_{\mathrm{clique}}=-\frac{n-1}{2n(n+1)},
+\]
+so $\sum_{u\in S}(1-T_u)=\frac{n-1}{2n(n+1)}\,D$, which recovers \eqref{eq:Q}. Mutants sitting on cold hubs push towards amplification. Suppression means that, in this weighted sense, mutants are under-represented on the hubs.
+
+\subsection{Hub corrector}
+Write $W=(1-\alpha)i+(1-\beta)j+\frac{2n}{n+1}\big(\alpha(1-\beta)+\beta(1-\alpha)\big)$. Then
+\[
+D=-2n\,L(\alpha+\beta)+(r-1)W .
+\]
+Take $\psi=-2n(\alpha+\beta)r^{-m}$. The leftover $L\psi-(\text{main term})$, divided by $r^{-m}$, is $0$ in hub-free states. In states with one mutant hub it is $t\,(2n(i-n-1)+j(n-1))/(n+1)$, and in states with two mutant hubs it is $(3n-1)t\,(i+j-2n)/(n+1)$, where $t=r-1$. This gives
+\[
+\mathcal Q=\frac{2n}{r(n+1)}-4n\,r^{-N}\Phil+\E\!\int\!\text{leftover}\,dt .
+\]
+All three leftover formulas and the identity for $D$ are checked in Lean (\texttt{hub\_identity}, \texttt{leftover\_00/10/11}).
+
+\begin{remark}[A retracted claim]
+An earlier hand argument claimed the leftover is nonpositive. That is false: the one-hub leftover is positive in part of the state space. The error was caught numerically and corrected in Lean.
+\end{remark}
+
+\subsection{Doob transform}
+Take $h=r^{-m}$. The $h$-transformed chain $Y$ is Bd with fitnesses swapped (mutant $1$, resident $r$), and
+\[
+\mathcal Q(S)=h(S)\,\E^Y_S\!\left[\frac{1-e^{-\kappa' \mathcal A}}{\kappa'}\right],\qquad \mathcal A=\int D(Y_t)\,dt,\quad \kappa'=\frac{(n-1)(r-1)}{2n(n+1)} .
+\]
+Suppression is equivalent to $\E^Y[e^{-\kappa'\mathcal A}]>1$. Numerically $\E^Y[\mathcal A]>0$, so a Jensen argument goes the wrong way.
+
+\subsection{Coalescing-branching dual}
+$\Phi_G(r)=\E_\pi|\zeta|/N$ for a branching-coalescing random-walk dual. In the dual, a particle at $x$ jumps to a neighbour $y$ at rate $1/d_y$, merging if $y$ is occupied, and branches into an empty $y$ at rate $(r-1)/d_y$. For the complete graph $\pi\propto (r-1)^{|\zeta|}$, which reproduces $\Phi_0$. A function $g$ with $(Lg)(\zeta)\ge |\zeta|-N\Phi_0$ for every $\zeta$ certifies $\Phil\le\Phi_0$ pointwise.
+
+\section{Weak selection: a proof for every $n$}
+
+Expand the fixation probability as $x(r)=x_0+(r-1)x_1+O((r-1)^2)$ on the lumped chain. Then $x_0$ is an explicit linear function of $(i,j,\alpha,\beta)$, and $x_1$ is an explicit quadratic polynomial in $(i,j,\alpha,\beta)$ with coefficients rational in $n$. Both satisfy their defining equations identically (Lean: \texttt{x0\_harmonic}, \texttt{x0\_boundary}, \texttt{x1\_poly\_identity}, \texttt{x1\_equation}, \texttt{x1\_boundary}, \texttt{phi1\_formula}).
+
+\begin{theorem}[Weak selection]
+For every $n\ge2$,
+\[
+\Phi_0(r)-\Phil(r)=\frac{3(n-1)^2}{2(n+1)(3n^3+22n^2+51n+20)}\,(r-1)+O\big((r-1)^2\big),
+\]
+and the slope is strictly positive for $n\ge2$ (Lean: \texttt{weak\_gap\_formula}, \texttt{weak\_gap\_pos}).
+\end{theorem}
+For large $n$ the slope is about $1/(2n^2)$, so $N^2(\Phi_0-\Phil)\approx 2(r-1)$ when $r-1\ll 1/N$.
+
+\section{Strong selection}
+
+\begin{theorem}[Strong selection]
+As $r\to\infty$, $\Phi_0-\Phil=c_2(n)\,r^{-2}+O(r^{-3})$ with
+\[
+c_2(n)=\frac{3(n-1)^3}{4n(n+1)^2(4n^2+n-1)}>0\qquad(n\ge2),
+\]
+(Lean: \texttt{c2\_closed\_form}, \texttt{c2\_pos}). For large $n$, $N^2c_2(n)\to 3/4$, which matches the $r\to\infty$ behaviour of $g$ below.
+\end{theorem}
+
+\section{The large-$n$ limit at fixed $r$}
+
+A $1/n$ expansion of the lumped chain uses the ansatz $r^{-Z}\times$(polynomials), where $Z$ counts clique mutants on the scale where the hubs equilibrate. The leading profiles are $f_0=-2Zr^{-Z}/(2r-1)$, $g_0=\alpha_* r^{-Z}$ with $\alpha_*=2/(r(2r-1))$, and $k_0=\beta_* r^{-Z}$ with $\beta_*=2(3r-1)/(r^2(2r-1)^2)$. They give
+\[
+\mathcal Q=\frac{Q_1}{n+1}+O(n^{-2}),\qquad Q_1=-\frac{6}{r(4r-3)(4r-1)},
+\]
+and hence:
+
+\begin{proposition}[Formal limiting law]
+At fixed $r>1$,
+\[
+N^2\big(\Phi_0-\Phil\big)=g(r)+\frac{h(r)}{n}+O(n^{-2}),\qquad g(r)=\frac{12(r-1)}{r(4r-1)(4r-3)},
+\]
+with $h(r)=-2(r-1)(Q_2-Q_1)$ and
+\[
+Q_2=\frac{2\,(46656r^6-138816r^5+156168r^4-80612r^3+17890r^2-881r-135)}{3r(2r-1)^2(4r-3)^2(4r-1)^2(6r-5)(6r-1)} .
+\]
+\end{proposition}
+
+The residual degree bounds, boundary conditions and the $Q_1$ identity are checked in Lean (\texttt{res00}, \texttt{res10}, \texttt{res11}, \texttt{f1\_boundary}, \texttt{q1\_identity}), as are the branching identities and $g>0$ (\texttt{branching\_*}, \texttt{g\_pos}). Numerically, sparse float solves up to $n=320$ converge to $g$; at $r=2$ the predicted $h=-0.538$ against the fitted $-0.534$. \emph{What is not proved} is a rigorous error bound for the expansion that holds uniformly in $r$.
+
+Note that $g(r)\sim 4(r-1)$ as $r\downarrow1$, whereas weak selection gives $2(r-1)$. The two regimes therefore do not commute, and a crossover window separates them.
+
+\section{The crossover window $r=1+s/N$}
+
+Define $G(s)=\lim_{N\to\infty}N^3(\Phi_0-\Phil)$ at $r=1+s/N$. The two regimes predict $G(s)/s\to2$ as $s\to0$ and $G(s)/s\to4$ as $s\to\infty$. Exact sparse solves give the following values of $N^3(\Phi_0-\Phil)/s$, with Richardson extrapolation in the last column.
+
+\begin{center}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$s$ & $N=42$ & $N=82$ & $N=162$ & $N=322$ & extrapolated \\
+\midrule
+0.25 & 1.435 & 1.754 & 1.946 & 2.053 & $\approx2.17$ \\
+0.5  & 1.519 & 1.870 & 2.084 & 2.203 & $\approx2.33$ \\
+1    & 1.667 & 2.083 & 2.342 & 2.488 & $\approx2.64$ \\
+2    & 1.856 & 2.398 & 2.750 & 2.953 & $\approx3.18$ \\
+4    & 1.852 & 2.574 & 3.090 & 3.406 & $\approx3.76$ \\
+8    & 1.334 & 2.165 & 2.877 & 3.366 & $\approx3.95$ \\
+16   & 0.667 & 1.397 & 2.230 & 2.930 & $\approx3.83$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every value is positive, which is consistent with suppression throughout the window. Convergence in $N$ is slow, especially for large $s$, so the extrapolations are rough. No closed form for $G$ was found; for example, $4-2(1-e^{-s})/s$ does not fit.
+
+\section{Structure of the exact gap polynomial}
+
+Write the numerator of $\Phi_0-\Phil$ as computed in Section~2. For $n=2,\dots,12$ (orders 6--26), with the computation for orders up to 28 also showing positivity:
+\[
+N r^{N-1}Q-PS=(r-1)\,r^{N-1}\,(r+1)^{n+1}\,R_n(r),\qquad Q=(r+1)^{n+1}\,\widetilde Q_n(r),
+\]
+where the factorization of $Q$ was checked for $n=2,3,4$. Hence
+\[
+\Phi_0-\Phil=\frac{(r-1)\,r^{N-1}\,R_n(r)}{N\,\widetilde Q_n(r)\,S(r)} .
+\]
+Here $\widetilde Q_n>0$ for $r>0$, since $M$ is a nonsingular M-matrix.
+
+\paragraph{Origin of the factor $(r+1)^{n+1}$.} In unscaled form, the total outflow of a state at $r=-1$ is a nonzero multiple of the hub lag $D$, by the hub-lag identity. Apart from the two absorbing states, $D=0$ holds exactly for the $n+1$ lumped states with one mutant hub and $i+j=n$. At $r=-1$ these states have zero outflow, and $M(-1)$ loses exactly that much rank: the nullity is $2(n+1)$ in the unlumped chain for $n=2,3,4,5$. So the cancelling factor sits on the balanced states $D=0$. It has no bearing on the sign of $R_n$.
+
+\begin{conjecture}[Coefficient positivity]
+For every $n\ge2$, every coefficient of $R_n(r)$ is strictly positive.
+\end{conjecture}
+\noindent The conjecture implies that every $\ell$-graph is a suppressor for all $r>1$. Observed properties of $R_n$:
+\begin{itemize}[nosep]
+\item all coefficients positive, verified for $N=6$--$28$;
+\item $\deg R_n=2n^2+4n-3$ for $n=2,\dots,12$;
+\item $R_n$ is irreducible over $\mathbb{Q}$, log-concave, and not real-rooted;
+\item $\widetilde Q_n$ is irreducible of degree $2n^2+4n$ (checked for $n=2,3,4$), so $R_n$ is essentially as complex as the whole chain;
+\item the ratios of neighbouring coefficients at both ends have numerators and denominators with dozens of digits even at $n=2$, and the constant terms have very large prime factors; no closed form in $n$ is visible.
+\end{itemize}
+So any combinatorial proof of the conjecture must work at the level of the weighted spanning forests of the full chain. A pattern search on the coefficients will not do it.
+
+\section{Two-channel decomposition}
+
+A uniformly placed mutant starts either on one of the $2n$ clique vertices or on one of the two hubs. Write $q_{\mathrm c}$ and $q_{\mathrm h}$ for the integral $\mathcal Q$ of \eqref{eq:Q} started from these two positions, so that $N\mathcal Q=2n\,q_{\mathrm c}+2q_{\mathrm h}=2q_{\mathrm c}\,c(n,r)$ with
+\[
+c(n,r)=n+\frac{q_{\mathrm h}}{q_{\mathrm c}} .
+\]
+\textbf{Observation} (numerical, $n=2$--$30$, $40$, $60$, $80$; $r$ from $1.001$ to $100$): $q_{\mathrm c}<0<q_{\mathrm h}$ and $c(n,r)>0$ throughout. A clique start suppresses and a hub start amplifies. The uniform average is a residual of only a few per cent between the two weighted channels; for example, at $n=20$, $r=1.5$ the residual is about $2\%$. This explains why crude bounds fail. It also splits the problem in two: (i) $q_{\mathrm c}<0$, and (ii) $c(n,r)>0$.
+
+\paragraph{Limiting laws for the channels (numerical fits, not proved).} In natural time units, at fixed $r>1$,
+\[
+q_{\mathrm c}\;\longrightarrow\;-\frac{2}{r(2r-1)},\qquad
+c(n,r)\;\longrightarrow\;c_\infty(r)=\frac{3(2r-1)}{(4r-3)(4r-1)} .
+\]
+The second limit was found by extrapolating to $n=100$, and it agrees to $4$--$5$ digits for $r\in[1.1,30]$. The two are consistent with $g(r)$: $\alpha_*\,c_\infty=-Q_1$, where $\alpha_*=2/(r(2r-1))$ is the constant in the leading hub profile of Section~6. Inside the crossover window $c(n,1+s/N)$ rises from about $0.45s$ for small $s$ towards $1$, with the same slow convergence in $N$. The candidate $1-(1-e^{-s})/s$ does not fit.
+
+\section{Routes tried, and why they fail}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Pointwise supermartingale ($r^{-m}$ alone).} \eqref{eq:lag} shows that the drift has the sign of $-D$, and $D$ changes sign.
+\item \textbf{Hub corrector.} The leftover is not one-signed (see the remark above).
+\item \textbf{Doob transform plus Jensen.} $\E^Y[\mathcal A]>0$, so Jensen gives the wrong inequality. The integrand $u<1$ on about half of the states.
+\item \textbf{LP certificates.} Structured certificates exist numerically for each fixed $(n,r)$. A Laurent-polynomial-in-$r$ certificate is infeasible already for $n=2,3$, even after multiplying by $(1+r)^p$.
+\item \textbf{Dual certificates} (Moran $g_0$ part plus a degree-6 Legendre correction). They work at $(n,r)=(3,1.5),(6,2),(10,1.2),(10,1.5),(20,1.5),(30,2)$ and fail at $(20,1.2)$, $(30,1.3)$ and $(16,1.1)$, where the normalized margins are $-1.1$, $-0.17$ and $-0.045$. The failures sit in the weak-selection window $r-1\approx1/N$.
+\item \textbf{Forest pairing.} The hub-rooted forest mass dominates in partial sums, but no injective pairing was found.
+\item \textbf{Monotonicity of the gap in $r$.} This is false. The gap vanishes at $r=1$ and decays like $c_2/r^2$, peaking at $r\approx1.75$ ($n=2$), $1.45$ ($n=5$) and $1.3$ ($n=12$).
+\item \textbf{Electrical-network methods.} The chain is not reversible: $400$ of $1924$ four-cycles violate Kolmogorov's criterion at $n=3$. The Rayleigh, Thomson and Dirichlet principles therefore do not apply directly. Non-reversible variational principles from metastability theory are a possible substitute, but $\Phil$ is not obviously a capacity.
+\item \textbf{Deformation $\ell(\varepsilon)$} from the complete graph. $\Phi$ is numerically monotone in $\varepsilon$ and the gap is $\sim(1-\varepsilon)^2$ ($n=2,3$; $r=1.2,2,5$), but this was not proved.
+\item \textbf{Closed forms for the coefficients of $R_n$.} None exist in any visible form (previous section).
+\item \textbf{Arithmetic tensor geometry} (the framework behind the December 2026 OpenAI proof of ERH). It is not applicable. Its measurements are invariant under scalars ($H(cT)=H(T)$) and see only $p$-adic sizes, so they cannot distinguish $\Phi_0-\Phil>0$ from $<0$. It also needs divisibility at many primes, and this problem has none.
+\end{enumerate}
+
+\section{What a complete proof needs}
+
+Either of the following would settle the problem.
+\begin{enumerate}[label=(\Alph*),leftmargin=*]
+\item \textbf{Combinatorial.} A proof of the coefficient-positivity conjecture for all $n$, for example by a sign-reversing involution on weighted spanning forests in the matrix-tree expansion of $NQ\,r^{N-1}-PS$.
+\item \textbf{Analytic.} Error bounds that hold uniformly in $n$, in three overlapping regimes:
+\begin{itemize}[nosep]
+\item $r-1\le c_1/N$: the weak-selection expansion with a remainder controlled by $(r-1)^2$ uniformly in $n$;
+\item $c_1/N\le r-1\le c_2$: a rigorous version of the crossover law $G(s)$, which is the hardest part;
+\item $r-1\ge c_2$: a rigorous $g(r)$ asymptotic with an $O(1/n)$ error uniform in $r$, together with the strong-selection expansion.
+\end{itemize}
+The exact certificates would then cover all $N$ below the threshold where the asymptotic bounds take over.
+\end{enumerate}
+
+\section*{Artifacts}
+\begin{itemize}[nosep]
+\item \texttt{submission/run.py}: the exact certifier ($N=6$--$28$); \texttt{certify.py}: the shared engine.
+\item Lean 4 with Mathlib (v4.37.0-rc2): \texttt{EllGraph.lean} (20 theorems), \texttt{EllGraphNext.lean}, \texttt{HubCorrector.lean}. All use only the standard axioms.
+\item Python scripts: \texttt{chain.py}, \texttt{validate.py}, \texttt{ratfun.py}, \texttt{weak\_symbolic.py}, \texttt{large\_r.py}, \texttt{next\_order.py}, \texttt{q2.py}, \texttt{glimit.py}, \texttt{crossover.py}, \texttt{htransform.py}, \texttt{dual\_*.py}, \texttt{R\_dump.py}.
+\end{itemize}
+
+\paragraph{Caveat.}
+This note was produced with an AI system. Statements marked as proved rely either on the exact certificate or on Lean-checked algebra combined with the stated reductions. Derivations marked formal are not rigorous asymptotic theorems. Independent review is needed before any claim is cited.
+
+\end{document}

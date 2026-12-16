@@ -1,0 +1,391 @@
+    anch 1 17 ['bpos', 'res9']
+    anch 1 18 ['bpos', 'res4']
+2 anch bits 19 w 41
+    mid 5/3 17 ['bpos', 'res5']
+2 mid bits 18 w 42
+    mid 2 17 ['res6']
+2 mid bits 18 w 35
+    mid 5/2 17 ['bpos', 'res7']
+    mid 5/2 18 ['bpos']
+2 mid bits 19 w 40
+  tight 4 rank 5
+  bits 17 violated 45 eq True
+  tight 4 rank 5
+  bits 18 violated 37 eq True
+  tight 4 rank 5
+  bits 19 violated 44 eq True
+  tight 4 rank 5
+  bits 20 violated 44 eq True
+  tight 4 rank 5
+  bits 24 violated 40 eq True
+  tight 4 rank 5
+  bits 28 violated 6 eq True
+  tight 4 rank 5
+  bits 32 violated 0 eq True
+2 inf bits 32 w 49
+SIZE 2 3087
+    anch 1 17 ['bpos', 'res22']
+    anch 1 18 ['res2']
+3 anch bits 19 w 45
+    mid 3/2 17 ['bpos', 'res15']
+    mid 3/2 18 ['res2']
+3 mid bits 19 w 47
+    mid 7/4 17 ['res14']
+    mid 7/4 18 ['res2']
+3 mid bits 19 w 52
+    mid 17/8 17 ['res14']
+    mid 17/8 18 ['res3']
+3 mid bits 19 w 50
+    mid 5/2 17 ['bpos', 'res5']
+    mid 5/2 18 ['bpos']
+3 mid bits 19 w 50
+  tight 4 rank 5
+  bits 17 violated 87 eq True
+  tight 4 rank 5
+  bits 18 violated 84 eq True
+  tight 4 rank 5
+  bits 19 violated 92 eq True
+  tight 4 rank 5
+  bits 20 violated 88 eq True
+  tight 4 rank 5
+  bits 24 violated 80 eq True
+  tight 4 rank 5
+  bits 28 violated 53 eq True
+  tight 4 rank 5
+  bits 32 violated 0 eq True
+3 inf bits 32 w 56
+SIZE 3 5933
+    anch 1 17 ['bpos', 'res25']
+    anch 1 18 ['res6']
+4 anch bits 19 w 49
+    mid 7/5 17 ['bpos', 'res19']
+    mid 7/5 18 ['bpos', 'res8']
+4 mid bits 19 w 49
+    mid 8/5 17 ['bpos', 'res23']
+    mid 8/5 18 ['bpos', 'res2']
+4 mid bits 19 w 50
+    mid 19/10 17 ['bpos', 'res20']
+    mid 19/10 18 ['bpos', 'res10']
+4 mid bits 19 w 54
+    mid 47/20 17 ['res23']
+    mid 47/20 18 ['res15']
+4 mid bits 19 w 62
+    mid 14/5 17 ['bpos', 'res18']
+    mid 14/5 18 ['res2']
+4 mid bits 19 w 62
+  tight 4 rank 5
+  bits 17 violated 155 eq True
+  tight 4 rank 5
+  bits 18 violated 122 eq True
+  tight 4 rank 5
+  bits 19 violated 161 eq True
+  tight 4 rank 5
+  bits 20 violated 157 eq True
+  tight 4 rank 5
+  bits 24 violated 126 eq True
+  tight 4 rank 5
+  bits 28 violated 101 eq True
+  tight 4 rank 5
+  bits 32 violated 0 eq True
+4 inf bits 32 w 60
+SIZE 4 10095
+    anch 1 17 ['res22']
+    anch 1 18 ['bpos', 'res5']
+5 anch bits 19 w 53
+    mid 4/3 17 ['res45']
+    mid 4/3 18 ['res16']
+5 mid bits 19 w 42
+    mid 5/3 17 ['res31']
+    mid 5/3 18 ['bpos', 'res8']
+5 mid bits 19 w 47
+    mid 2 17 ['bpos', 'res39']
+    mid 2 18 ['bpos', 'res10']
+5 mid bits 19 w 47
+    mid 7/3 17 ['res39']
+    mid 7/3 18 ['res6']
+5 mid bits 19 w 49
+    mid 8/3 17 ['bpos', 'res35']
+    mid 8/3 18 ['res10']
+5 mid bits 19 w 50
+  tight 4 rank 5
+  bits 17 violated 194 eq True
+  tight 4 rank 5
+  bits 18 violated 184 eq True
+  tight 4 rank 5
+  bits 19 violated 208 eq True
+  tight 4 rank 5
+  bits 20 violated 223 eq True
+  tight 4 rank 5
+  bits 24 violated 204 eq True
+  tight 4 rank 5
+  bits 28 violated 160 eq True
+  tight 4 rank 5
+  bits 32 violated 2 eq True
+  tight 4 rank 5
+  bits 34 violated 0 eq True
+5 inf bits 34 w 67
+SIZE 5 14157
+    anch 1 17 ['res38']
+    anch 1 18 ['bpos', 'res8']
+6 anch bits 19 w 56
+    mid 9/7 17 ['res39']
+    mid 9/7 18 ['res4']
+6 mid bits 19 w 49
+    mid 11/7 17 ['res44']
+    mid 11/7 18 ['res7']
+6 mid bits 19 w 56
+    mid 13/7 17 ['res57']
+    mid 13/7 18 ['res13']
+6 mid bits 19 w 58
+    mid 15/7 17 ['res42']
+    mid 15/7 18 ['res9']
+6 mid bits 19 w 58
+    mid 17/7 17 ['res45']
+    mid 17/7 18 ['res10']
+6 mid bits 19 w 59
+    mid 19/7 17 ['res53']
+    mid 19/7 18 ['bpos', 'res14']
+6 mid bits 19 w 60
+  tight 4 rank 5
+  bits 17 violated 268 eq True
+  tight 4 rank 5
+  bits 18 violated 291 eq True
+  tight 4 rank 5
+  bits 19 violated 283 eq True
+  tight 4 rank 5
+  bits 20 violated 280 eq True
+  tight 4 rank 5
+  bits 24 violated 282 eq True
+  tight 4 rank 5
+  bits 28 violated 246 eq True
+  tight 4 rank 5
+  bits 32 violated 42 eq True
+  tight 4 rank 5
+  bits 34 violated 0 eq True
+6 inf bits 34 w 71
+SIZE 6 21780
+    anch 1 17 ['res57']
+    anch 1 18 ['res11']
+7 anch bits 19 w 56
+    mid 5/4 17 ['bpos', 'res57']
+    mid 5/4 18 ['bpos', 'res10']
+7 mid bits 19 w 50
+    mid 3/2 17 ['bpos', 'res73']
+    mid 3/2 18 ['res15']
+7 mid bits 19 w 52
+    mid 7/4 17 ['res56']
+    mid 7/4 18 ['res20']
+7 mid bits 19 w 54
+    mid 2 17 ['res61']
+    mid 2 18 ['res6']
+7 mid bits 19 w 54
+    mid 9/4 17 ['bpos', 'res98']
+    mid 9/4 18 ['bpos', 'res85']
+    mid 9/4 19 ['bpos', 'res42']
+    mid 9/4 20 ['bpos']
+7 mid bits 24 w 54
+    mid 21/8 17 ['bpos', 'res70']
+    mid 21/8 18 ['res12']
+7 mid bits 19 w 61
+  tight 4 rank 5
+  bits 17 violated 362 eq True
+  tight 4 rank 5
+  bits 18 violated 388 eq True
+  tight 4 rank 5
+  bits 19 violated 395 eq True
+  tight 4 rank 5
+  bits 20 violated 338 eq True
+  tight 4 rank 5
+  bits 24 violated 378 eq True
+  tight 4 rank 5
+  bits 28 violated 345 eq True
+  tight 4 rank 5
+  bits 32 violated 124 eq True
+  tight 4 rank 5
+  bits 34 violated 2 eq True
+  tight 4 rank 5
+  bits 36 violated 0 eq True
+7 inf bits 36 w 73
+SIZE 7 27908
+    anch 1 17 ['bpos', 'res75']
+    anch 1 18 ['res21']
+8 anch bits 19 w 64
+    mid 13/9 17 ['res83']
+    mid 13/9 18 ['res22']
+8 mid bits 19 w 62
+    mid 5/3 17 ['res80']
+    mid 5/3 18 ['res6']
+8 mid bits 19 w 50
+    mid 17/9 17 ['bpos', 'res87']
+    mid 17/9 18 ['res18']
+8 mid bits 19 w 66
+    mid 19/9 17 ['res126']
+    mid 19/9 18 ['res67']
+    mid 19/9 19 ['res3']
+8 mid bits 20 w 57
+    mid 22/9 17 ['bpos', 'res78']
+    mid 22/9 18 ['bpos', 'res15']
+8 mid bits 19 w 64
+    mid 25/9 17 ['res71']
+    mid 25/9 18 ['res17']
+8 mid bits 19 w 67
+  tight 4 rank 5
+  bits 17 violated 475 eq True
+  tight 4 rank 5
+  bits 18 violated 464 eq True
+  tight 4 rank 5
+  bits 19 violated 438 eq True
+  tight 4 rank 5
+  bits 20 violated 477 eq True
+  tight 4 rank 5
+  bits 24 violated 472 eq True
+  tight 4 rank 5
+  bits 28 violated 476 eq True
+  tight 4 rank 5
+  bits 32 violated 215 eq True
+  tight 4 rank 5
+  bits 34 violated 19 eq True
+  tight 4 rank 5
+  bits 36 violated 0 eq True
+8 inf bits 36 w 58
+SIZE 8 34035
+    anch 1 17 ['bpos', 'res87']
+    anch 1 18 ['res10']
+9 anch bits 19 w 53
+    mid 7/5 17 ['bpos', 'res94']
+    mid 7/5 18 ['bpos', 'res18']
+9 mid bits 19 w 48
+    mid 8/5 17 ['bpos', 'res86']
+    mid 8/5 18 ['res11']
+9 mid bits 19 w 50
+    mid 9/5 17 ['bpos', 'res96']
+    mid 9/5 18 ['bpos', 'res29']
+9 mid bits 19 w 53
+    mid 2 17 ['res144']
+    mid 2 18 ['bpos', 'res84']
+    mid 2 19 ['res4']
+9 mid bits 20 w 54
+    mid 23/10 17 ['res86']
+    mid 23/10 18 ['res19']
+9 mid bits 19 w 56
+    mid 13/5 17 ['bpos', 'res74']
+    mid 13/5 18 ['res21']
+9 mid bits 19 w 55
+    mid 29/10 17 ['res85']
+    mid 29/10 18 ['res14']
+9 mid bits 19 w 58
+  tight 4 rank 5
+  bits 17 violated 605 eq True
+  tight 4 rank 5
+  bits 18 violated 606 eq True
+  tight 4 rank 5
+  bits 19 violated 608 eq True
+  tight 4 rank 5
+  bits 20 violated 573 eq True
+  tight 4 rank 5
+  bits 24 violated 599 eq True
+  tight 4 rank 5
+  bits 28 violated 607 eq True
+  tight 4 rank 5
+  bits 32 violated 358 eq True
+  tight 4 rank 5
+  bits 34 violated 43 eq True
+  tight 4 rank 5
+  bits 36 violated 0 eq True
+9 inf bits 36 w 61
+SIZE 9 45000
+    anch 1 17 ['res105']
+    anch 1 18 ['res26']
+10 anch bits 19 w 61
+    mid 15/11 17 ['res110']
+    mid 15/11 18 ['res23']
+10 mid bits 19 w 57
+    mid 17/11 17 ['bpos', 'res117']
+    mid 17/11 18 ['res21']
+10 mid bits 19 w 58
+    mid 19/11 17 ['bpos', 'res104']
+    mid 19/11 18 ['res24']
+10 mid bits 19 w 61
+    mid 21/11 17 ['bpos', 'res175']
+    mid 21/11 18 ['res90']
+    mid 21/11 19 ['res1']
+10 mid bits 20 w 56
+    mid 24/11 17 ['res115']
+    mid 24/11 18 ['res30']
+10 mid bits 19 w 59
+    mid 27/11 17 ['bpos', 'res136']
+    mid 27/11 18 ['res25']
+10 mid bits 19 w 58
+    mid 30/11 17 ['bpos', 'res118']
+    mid 30/11 18 ['res22']
+10 mid bits 19 w 60
+  tight 4 rank 5
+  bits 17 violated 691 eq True
+  tight 4 rank 5
+  bits 18 violated 711 eq True
+  tight 4 rank 5
+  bits 19 violated 684 eq True
+  tight 4 rank 5
+  bits 20 violated 734 eq True
+  tight 4 rank 5
+  bits 24 violated 674 eq True
+  tight 4 rank 5
+  bits 28 violated 691 eq True
+  tight 4 rank 5
+  bits 32 violated 511 eq True
+  tight 4 rank 5
+  bits 34 violated 146 eq True
+  tight 4 rank 5
+  bits 36 violated 0 eq True
+10 inf bits 36 w 62
+SIZE 10 56405
+    anch 1 17 ['bpos', 'res134']
+    anch 1 18 ['res31']
+11 anch bits 19 w 51
+    mid 4/3 17 ['res108']
+    mid 4/3 18 ['res27']
+11 mid bits 19 w 53
+    mid 3/2 17 ['bpos', 'res150']
+    mid 3/2 18 ['res27']
+11 mid bits 19 w 52
+    mid 5/3 17 ['res121']
+    mid 5/3 18 ['res23']
+11 mid bits 19 w 52
+    mid 11/6 17 ['res205']
+    mid 11/6 18 ['bpos', 'res107']
+    mid 11/6 19 ['res9']
+11 mid bits 20 w 57
+    mid 25/12 17 ['res125']
+    mid 25/12 18 ['res19']
+11 mid bits 19 w 61
+    mid 7/3 17 ['bpos', 'res149']
+    mid 7/3 18 ['res11']
+11 mid bits 19 w 57
+    mid 31/12 17 ['res121']
+    mid 31/12 18 ['res30']
+11 mid bits 19 w 61
+    mid 17/6 17 ['res147']
+    mid 17/6 18 ['res27']
+11 mid bits 19 w 59
+  tight 4 rank 5
+  bits 17 violated 883 eq True
+  tight 4 rank 5
+  bits 18 violated 863 eq True
+  tight 4 rank 5
+  bits 19 violated 872 eq True
+  tight 4 rank 5
+  bits 20 violated 861 eq True
+  tight 4 rank 5
+  bits 24 violated 866 eq True
+  tight 4 rank 5
+  bits 28 violated 842 eq True
+  tight 4 rank 5
+  bits 32 violated 623 eq True
+  tight 4 rank 5
+  bits 34 violated 221 eq True
+  tight 4 rank 5
+  bits 36 violated 2 eq True
+  tight 4 rank 5
+  bits 38 violated 0 eq True
+11 inf bits 38 w 63
+SIZE 11 71370

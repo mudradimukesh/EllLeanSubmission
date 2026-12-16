@@ -1,0 +1,40 @@
+  fail h=0.6300
+  fail h=0.4725
+  fail h=0.3465
+  fail h=0.2625
+  fail h=0.1890
+  fail h=0.1365
+  fail h=0.0945
+  fail h=0.0630
+  fail h=0.0420
+  fail h=0.0262
+OK [1.0500,1.0657] ok (0 implicit equalities, slack 1.77e-05)
+  fail h=0.6395
+  fail h=0.4796
+  fail h=0.3517
+  fail h=0.2664
+  fail h=0.1918
+  fail h=0.1385
+  fail h=0.0959
+  fail h=0.0639
+  fail h=0.0426
+  fail h=0.0266
+OK [1.0657,1.0817] ok (0 implicit equalities, slack 1.35e-04)
+  fail h=0.6490
+  fail h=0.4868
+  fail h=0.3570
+  fail h=0.2704
+  fail h=0.1947
+  fail h=0.1406
+  fail h=0.0974
+  fail h=0.0649
+  fail h=0.0433
+OK [1.0817,1.1088] ok (0 implicit equalities, slack 1.27e-04)
+  fail h=0.6653
+  fail h=0.4990
+  fail h=0.3659
+  fail h=0.2772
+  fail h=0.1996
+  fail h=0.1441
+  fail h=0.0998
+  fail h=0.0665

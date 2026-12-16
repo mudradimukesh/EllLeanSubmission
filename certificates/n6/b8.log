@@ -1,0 +1,5 @@
+r in [21/20,53/50] n>=8 K=4: infeasible  (2926 rows; build 4.3s, total 4.9s)
+r in [21/20,53/50] n>=8 K=6: infeasible  (4366 rows; build 6.4s, total 7.3s)
+r in [21/20,53/50] n>=8 K=8: infeasible  (6382 rows; build 11.7s, total 13.7s)
+r in [3,7/2] n>=8 K=4: ok (0 implicit equalities, slack 1.00e-03)  (2926 rows; build 5.7s, total 7.2s)
+r in [3,7/2] n>=8 K=6: ok (0 implicit equalities, slack 1.00e-03)  (4366 rows; build 7.2s, total 9.5s)

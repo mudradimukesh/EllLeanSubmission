@@ -1,0 +1,8 @@
+52
+window sigma in [0,3], n>=12, K=4: reduced: infeasible (4377 rows, 40.6s)
+53
+window sigma in [0,3], n>=12, K=4: reduced(216 dof) ok (0 implicit equalities, slack 1.00e-03) (5474 rows, 94.2s)
+62
+window sigma in [0,3], n>=12, K=4: reduced: infeasible (4827 rows, 70.2s)
+window sigma in [0,3/2], n>=12, K=4: reduced(123 dof) ok (0 implicit equalities, slack 1.00e-03) (3927 rows, 33.4s)
+window sigma in [3/2,3], n>=12, K=4: reduced(123 dof) ok (0 implicit equalities, slack 1.00e-03) (3927 rows, 32.8s)

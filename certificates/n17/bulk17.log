@@ -1,0 +1,22 @@
+fail [1.0500,1.0750] infeasible
+OK [1.0500,1.0625] ok (0 implicit equalities, slack 1.42e-04)
+OK [1.0625,1.0813] ok (0 implicit equalities, slack 1.98e-04)
+OK [1.0813,1.1094] ok (0 implicit equalities, slack 3.04e-04)
+OK [1.1094,1.1516] ok (0 implicit equalities, slack 4.94e-04)
+OK [1.1516,1.2148] ok (0 implicit equalities, slack 9.39e-04)
+OK [1.2148,1.3098] ok (0 implicit equalities, slack 1.00e-03)
+OK [1.3098,1.4521] ok (0 implicit equalities, slack 1.00e-03)
+OK [1.4521,1.6657] ok (0 implicit equalities, slack 1.00e-03)
+OK [1.6657,1.9860] ok (0 implicit equalities, slack 1.00e-03)
+OK [1.9860,2.4665] ok (0 implicit equalities, slack 1.00e-03)
+OK [2.4665,3.1873] ok (0 implicit equalities, slack 2.69e-04)
+fail [3.1873,4.2684] infeasible
+OK [3.1873,3.7279] ok (0 implicit equalities, slack 1.00e-03)
+OK [3.7279,4.5387] ok (0 implicit equalities, slack 1.00e-03)
+OK [4.5387,5.7550] ok (0 implicit equalities, slack 1.00e-03)
+fail [5.7550,7.5794] infeasible
+OK [5.7550,6.6672] ok (0 implicit equalities, slack 1.00e-03)
+OK [6.6672,8.0355] ok (0 implicit equalities, slack 1.00e-03)
+OK [8.0355,10.0880] ok (0 implicit equalities, slack 1.00e-03)
+OK [10.0880,12.0000] ok (0 implicit equalities, slack 1.00e-03)
+covered 1.05 to 12.0

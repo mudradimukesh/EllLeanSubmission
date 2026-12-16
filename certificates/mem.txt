@@ -1,0 +1,2 @@
+N=28: T=404, primes=177 (4956 bits; bound 4938 bits), deg num=429, certificate OK [123.6s]
+peak RSS MB 87.7890625

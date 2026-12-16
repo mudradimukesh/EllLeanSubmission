@@ -1,0 +1,3 @@
+window sigma in [0,2], n>=17, K=4: infeasible (3477 rows, 19.2s)
+window sigma in [0,3/2], n>=17, K=4: implicit eq handling failed (3 eq) (3477 rows, 19.8s)
+window sigma in [0,1], n>=17, K=4: implicit eq handling failed (3 eq) (3477 rows, 19.2s)

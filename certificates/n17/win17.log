@@ -1,0 +1,1 @@
+window sigma in [0,3], n>=17, K=4: infeasible (3477 rows, 12.0s)

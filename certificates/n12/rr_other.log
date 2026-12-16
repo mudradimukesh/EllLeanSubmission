@@ -1,0 +1,6 @@
+  bits 40: eq True, violated 0/5474
+ucwin_0.00_3.00_12.pkl -> ./rr_ucwin_0.00_3.00_12.pkl max den digits 13
+  bits 40: eq True, violated 0/7422
+ucmid_0.050_0.333.pkl -> ./rr_ucmid_0.050_0.333.pkl max den digits 13
+  bits 40: eq True, violated 0/6940
+ucinf_12.000_12.pkl -> ./rr_ucinf_12.000_12.pkl max den digits 13

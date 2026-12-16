@@ -1,0 +1,12 @@
+window sigma in [0,3], n>=9, K=4: reduced: infeasible (3927 rows, 36.3s)
+r>=12 n>=9 K=4: ok (rounds 1, 24 eqs, 180 dof, slack 1.00e-03) (6940 rows, 152.3s)
+fail [1.0500,1.0750] infeasible
+fail [1.0500,1.0625] infeasible
+fail [1.0500,1.0562] infeasible
+fail [1.0500,1.0531] infeasible
+fail [1.0500,1.0516] infeasible
+fail [1.0500,1.0508] infeasible
+fail [1.0500,1.0504] infeasible
+fail [1.0500,1.0502] infeasible
+STUCK
+covered None to 1.05

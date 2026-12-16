@@ -1,0 +1,15 @@
+import sympy as sp, high_order as H
+from high_order import solve_stage, A, i, j, r
+solve_stage("k1", (1, 1), 3, 4)
+solve_stage("g2", (1, 0), 4, 3)
+solve_stage("f2", (0, 0), 5, 2, extra=lambda P: P.subs({i: 0, j: 0}))
+Q1 = -6/(r*(4*r-3)*(4*r-1))
+Q2 = sp.factor(sp.simplify(A["f2"].subs({i: 1, j: 0})/r + A["g2"].subs({i: 0, j: 0})))
+print("Q2 =", Q2)
+# N^2 gap = -2(r-1)(n - 1/n) Q / C,  Q = (Q1 + Q2/n)/(n+1) + O(n^-3)  =>  N^2 gap = g + h/n + O(n^-2)
+nn = sp.Symbol("nn")
+expr = -2*(r-1)*(nn - 1/nn)*(Q1 + Q2/nn)/(nn+1)
+ser = sp.series(expr, nn, sp.oo, 3).removeO()
+h = sp.factor(sp.simplify(sp.expand(ser).coeff(nn, -1)))
+print("N^2 gap = g(r) + h(r)/n + O(n^-2),  h(r) =", h)
+import pickle; pickle.dump({"Q2": sp.srepr(Q2), "h": sp.srepr(h)}, open("q2.pkl","wb"))

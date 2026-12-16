@@ -1,0 +1,16 @@
+  residual min Bernstein 0.0  fix min 1.0528323653129463  -bound min 0.005416529556095203
+bulk uc_2.28143_2.92214_30.pkl VERIFIED
+  residual min Bernstein 0.0  fix min 1.051052282946163  -bound min 0.029065831850719506
+bulk uc_2.92214_3.40268_30.pkl VERIFIED
+  residual min Bernstein 0.0  fix min 1.142217009768194  -bound min 0.021811533620127752
+bulk uc_3.40268_4.12348_30.pkl VERIFIED
+  residual min Bernstein 0.0  fix min 1.1779228918242968  -bound min 0.00997676851355405
+bulk uc_4.12348_5.20468_30.pkl VERIFIED
+  residual min Bernstein 0.0  fix min 1.1272857365525721  -bound min 0.0012442163563465005
+bulk uc_5.20468_6.82648_30.pkl VERIFIED
+  residual min Bernstein 0.0  fix min 1.2102334886059787  -bound min 0.012328665507640727
+bulk uc_6.82648_8.04283_30.pkl VERIFIED
+  residual min Bernstein 0.0  fix min 1.201426406743849  -bound min 0.005010844361157653
+bulk uc_8.04283_9.86736_30.pkl VERIFIED
+  residual min Bernstein 0.0  fix min 1.1966057114181194  -bound min 0.0036943744619892275
+bulk uc_9.86736_12.00000_30.pkl VERIFIED

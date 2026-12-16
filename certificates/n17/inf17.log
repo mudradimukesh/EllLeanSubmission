@@ -1,0 +1,1 @@
+r>=12 n>=17 K=4: ok (rounds 1, 24 eqs, 180 dof, slack 1.00e-03) (6940 rows, 179.3s)

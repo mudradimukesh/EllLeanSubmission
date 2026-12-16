@@ -1,0 +1,27 @@
+window sigma in [0,3], n>=12, K=4: reduced: infeasible (3927 rows, 72.8s)
+r>=12 n>=12 K=4: ok (rounds 1, 24 eqs, 180 dof, slack 1.00e-03) (6940 rows, 170.8s)
+fail [1.0500,1.0750] infeasible
+OK [1.0500,1.0625] ok (0 implicit equalities, slack 4.82e-05)
+OK [1.0625,1.0813] ok (0 implicit equalities, slack 6.89e-05)
+OK [1.0813,1.1094] ok (0 implicit equalities, slack 1.07e-04)
+OK [1.1094,1.1516] ok (0 implicit equalities, slack 1.35e-04)
+OK [1.1516,1.2148] ok (0 implicit equalities, slack 3.06e-04)
+OK [1.2148,1.3098] ok (0 implicit equalities, slack 8.26e-04)
+OK [1.3098,1.4521] ok (0 implicit equalities, slack 1.00e-03)
+OK [1.4521,1.6657] ok (0 implicit equalities, slack 1.00e-03)
+OK [1.6657,1.9860] ok (0 implicit equalities, slack 1.00e-03)
+fail [1.9860,2.4665] infeasible
+OK [1.9860,2.2263] ok (0 implicit equalities, slack 1.00e-03)
+OK [2.2263,2.5867] ok (0 implicit equalities, slack 1.00e-03)
+OK [2.5867,3.1272] ok (0 implicit equalities, slack 1.00e-03)
+OK [3.1272,3.9381] ok (0 implicit equalities, slack 1.00e-03)
+fail [3.9381,5.1544] infeasible
+OK [3.9381,4.5462] ok (0 implicit equalities, slack 1.00e-03)
+OK [4.5462,5.4584] ok (0 implicit equalities, slack 1.00e-03)
+OK [5.4584,6.8267] ok (0 implicit equalities, slack 1.00e-03)
+fail [6.8267,8.8792] infeasible
+OK [6.8267,7.8530] ok (0 implicit equalities, slack 1.00e-03)
+OK [7.8530,9.3923] ok (0 implicit equalities, slack 1.00e-03)
+OK [9.3923,11.7014] ok (0 implicit equalities, slack 1.00e-03)
+OK [11.7014,12.0000] ok (0 implicit equalities, slack 1.00e-03)
+covered 1.05 to 12.0
